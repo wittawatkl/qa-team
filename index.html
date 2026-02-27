@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QA Team — Smart Meter BU</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=Noto+Sans+Thai:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F7F6F3;
+  --white: #FFFFFF;
+  --text: #1a1a1a;
+  --text2: #4a4a4a;
+  --muted: #9b9b9b;
+  --border: #e8e5e0;
+  --border2: #d4d0c8;
+  --hover: #f0ede8;
+  --tag-bg: #ebe9e4;
+
+  --c1: #2D6A4F;  /* QA Engineer - deep green */
+  --c1l: #D8F3DC;
+  --c2: #1D3557;  /* QC Engineer - navy */
+  --c2l: #D6E4F0;
+  --c3: #7B2D8B;  /* QA Staff - plum */
+  --c3l: #F0D9F5;
+  --c4: #B5451B;  /* QC Staff IQC - terracotta */
+  --c4l: #FDEBD0;
+
+  --mono: 'Geist Mono', monospace;
+  --serif: 'Instrument Serif', serif;
+  --body: 'Noto Sans Thai', sans-serif;
+
+  --radius: 8px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 4px 16px rgba(0,0,0,0.04);
+  --shadow-hover: 0 4px 12px rgba(0,0,0,0.12), 0 8px 32px rgba(0,0,0,0.06);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--body);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── Page Layout ── */
+.page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 48px 40px 80px;
+}
+
+/* ── Cover / Header ── */
+.cover {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  padding: 56px 40px 40px;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 0;
+}
+
+.cover::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 50%, rgba(45,106,79,0.3) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(29,53,87,0.4) 0%, transparent 40%);
+}
+
+.cover-inner {
+  position: relative; z-index: 1;
+  max-width: 1100px; margin: 0 auto;
+}
+
+.cover-eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: rgba(255,255,255,0.45);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: 12px;
+}
+
+.cover-title {
+  font-family: var(--serif);
+  font-size: 48px;
+  color: #fff;
+  line-height: 1.15;
+  margin-bottom: 8px;
+}
+
+.cover-title em { font-style: italic; color: rgba(255,255,255,0.65); }
+
+.cover-sub {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: rgba(255,255,255,0.5);
+  margin-top: 12px;
+  display: flex; gap: 20px;
+}
+
+.cover-pill {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.15);
+  padding: 3px 10px; border-radius: 20px;
+  font-size: 11px; color: rgba(255,255,255,0.6);
+  font-family: var(--mono);
+}
+
+/* ── Notion-style Page Content ── */
+.notion-page {
+  background: var(--white);
+  border-radius: 0 0 12px 12px;
+  box-shadow: var(--shadow);
+  padding: 40px 48px 48px;
+  margin-bottom: 32px;
+}
+
+/* ── Properties Block ── */
+.props-block {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 32px;
+  font-size: 13px;
+}
+
+.prop-row {
+  display: contents;
+}
+
+.prop-item {
+  padding: 10px 14px;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 8px;
+}
+
+.prop-item:nth-child(3n) { border-right: none; }
+.prop-item:nth-last-child(-n+3) { border-bottom: none; }
+
+.prop-icon { font-size: 14px; flex-shrink: 0; }
+
+.prop-key {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: block;
+  margin-bottom: 1px;
+}
+
+.prop-val {
+  font-size: 13px;
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* ── Section Heading ── */
+.section-heading {
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  margin: 32px 0 16px;
+  display: flex; align-items: center; gap: 10px;
+}
+
+.section-heading::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ── Team Grid ── */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+/* ── Member Card ── */
+.member-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  animation: fadeIn 0.4s ease both;
+}
+
+.member-card:hover {
+  box-shadow: var(--shadow-hover);
+  border-color: var(--border2);
+  transform: translateY(-1px);
+}
+
+@keyframes fadeIn {
+  from { opacity:0; transform:translateY(10px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+.member-card:nth-child(1) { animation-delay: 0.05s; }
+.member-card:nth-child(2) { animation-delay: 0.1s; }
+.member-card:nth-child(3) { animation-delay: 0.15s; }
+.member-card:nth-child(4) { animation-delay: 0.2s; }
+
+.card-accent {
+  height: 3px;
+}
+
+.card-head {
+  padding: 16px 18px 14px;
+  display: flex; align-items: flex-start; gap: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.avatar {
+  width: 40px; height: 40px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--mono); font-size: 15px; font-weight: 700;
+  flex-shrink: 0;
+}
+
+.card-name-block { flex: 1; min-width: 0; }
+
+.card-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.card-title {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.emp-badge {
+  font-family: var(--mono);
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--tag-bg);
+  color: var(--text2);
+  white-space: nowrap;
+  align-self: flex-start;
+  margin-top: 2px;
+}
+
+.card-body { padding: 14px 18px 16px; }
+
+/* ── Job Rows ── */
+.job-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.1s;
+}
+
+.job-row:last-child { border-bottom: none; }
+
+.job-row:hover { background: var(--hover); margin: 0 -4px; padding: 6px 4px; border-radius: 4px; }
+
+.job-bullet {
+  width: 4px; height: 4px; border-radius: 50%;
+  background: var(--muted); margin-top: 8px; flex-shrink: 0;
+}
+
+.job-text {
+  flex: 1;
+  font-size: 12.5px;
+  color: var(--text2);
+  line-height: 1.55;
+}
+
+.job-pct-wrap {
+  display: flex; align-items: center; gap: 6px;
+  flex-shrink: 0;
+}
+
+.job-pct {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  min-width: 30px;
+  text-align: right;
+}
+
+.pct-bar {
+  width: 40px; height: 4px;
+  background: var(--border); border-radius: 2px;
+  overflow: hidden;
+}
+
+.pct-fill {
+  height: 100%; border-radius: 2px;
+  transition: width 1.2s ease;
+}
+
+/* ── Summary / Workload Section ── */
+.workload-section {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-top: 16px;
+}
+
+.workload-title {
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.workload-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.workload-item {
+  text-align: center;
+  padding: 16px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+
+.workload-name {
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 8px;
+  font-family: var(--mono);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.workload-ring {
+  position: relative;
+  width: 56px; height: 56px;
+  margin: 0 auto 8px;
+}
+
+.workload-ring svg { transform: rotate(-90deg); }
+
+.workload-ring-num {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--mono); font-size: 13px; font-weight: 700;
+}
+
+.workload-tasks {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* ── Responsibility Matrix ── */
+.matrix-section {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-top: 16px;
+}
+
+.matrix-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+
+.matrix-table th {
+  padding: 10px 12px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  text-align: center;
+  font-weight: 500;
+}
+
+.matrix-table th:first-child { text-align: left; min-width: 220px; }
+.matrix-table th:last-child { border-right: none; }
+
+.matrix-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  color: var(--text2);
+  vertical-align: middle;
+}
+
+.matrix-table td:last-child { border-right: none; }
+.matrix-table tr:last-child td { border-bottom: none; }
+.matrix-table tr:hover td { background: var(--hover); }
+
+.matrix-table td:first-child {
+  font-size: 12px; color: var(--text2);
+}
+
+.dot-cell { text-align: center; }
+
+.m-dot {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; border-radius: 50%;
+  font-size: 10px; font-weight: 700; font-family: var(--mono);
+}
+
+.m-primary { background: var(--text); color: white; }
+.m-support { background: var(--tag-bg); color: var(--text2); }
+.m-none { color: var(--border2); font-size: 14px; }
+
+/* ── View Toggle ── */
+.view-toggle {
+  display: flex; gap: 4px;
+  background: var(--tag-bg);
+  padding: 3px; border-radius: 6px;
+  width: fit-content; margin-bottom: 16px;
+}
+
+.vt-btn {
+  padding: 5px 14px; border-radius: 4px;
+  font-family: var(--mono); font-size: 11px;
+  cursor: pointer; border: none; background: none;
+  color: var(--muted); transition: all 0.15s;
+}
+
+.vt-btn.active { background: white; color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+
+/* ── Callout ── */
+.callout {
+  display: flex; gap: 12px; align-items: flex-start;
+  background: #FFF9EC;
+  border: 1px solid #F5D08A;
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 24px;
+  font-size: 13px;
+  color: #6b4c00;
+}
+
+/* ── Footer ── */
+.page-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: 40px; padding-top: 20px;
+  border-top: 1px solid var(--border);
+  font-family: var(--mono); font-size: 11px; color: var(--muted);
+}
+</style>
+</head>
+<body>
+
+<!-- Cover -->
+<div class="cover">
+  <div class="cover-inner">
+    <div class="cover-eyebrow">Tatung · Smart Meter BU · Quality Assurance</div>
+    <div class="cover-title">QA/QC Team<br><em>Member Management</em></div>
+    <div class="cover-sub">
+      <span class="cover-pill">Section: Quality Assurance</span>
+      <span class="cover-pill">Manager: Mr.Wittawat Klinsukon</span>
+      <span class="cover-pill">4 Members</span>
+    </div>
+  </div>
+</div>
+
+<!-- Notion Page -->
+<div style="max-width:1100px;margin:0 auto;padding:0 40px;">
+<div class="notion-page">
+
+  <!-- Properties -->
+  <div class="props-block">
+    <div class="prop-item">
+      <span class="prop-icon">🏢</span>
+      <div>
+        <span class="prop-key">Department</span>
+        <span class="prop-val">Smart Meter BU</span>
+      </div>
+    </div>
+    <div class="prop-item">
+      <span class="prop-icon">📋</span>
+      <div>
+        <span class="prop-key">Section</span>
+        <span class="prop-val">Quality Assurance</span>
+      </div>
+    </div>
+    <div class="prop-item">
+      <span class="prop-icon">👤</span>
+      <div>
+        <span class="prop-key">Report to</span>
+        <span class="prop-val">Mr.Wittawat Klinsukon</span>
+      </div>
+    </div>
+    <div class="prop-item">
+      <span class="prop-icon">👥</span>
+      <div>
+        <span class="prop-key">Team Size</span>
+        <span class="prop-val">4 Members</span>
+      </div>
+    </div>
+    <div class="prop-item">
+      <span class="prop-icon">🎯</span>
+      <div>
+        <span class="prop-key">Focus Area</span>
+        <span class="prop-val">IPQC · IQC · FQC · QA</span>
+      </div>
+    </div>
+    <div class="prop-item">
+      <span class="prop-icon">📅</span>
+      <div>
+        <span class="prop-key">Last Updated</span>
+        <span class="prop-val">2025/08/18</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Callout -->
+  <div class="callout">
+    <span style="font-size:18px">💡</span>
+    <div>คลิกที่การ์ดสมาชิกเพื่อดูรายละเอียด Job Description · ตัวเลข % แสดงสัดส่วนเวลาทำงานในแต่ละ Task</div>
+  </div>
+
+  <!-- View toggle -->
+  <div class="view-toggle">
+    <button class="vt-btn active" onclick="setView('card', this)">⊞ Card View</button>
+    <button class="vt-btn" onclick="setView('matrix', this)">⊟ Matrix View</button>
+    <button class="vt-btn" onclick="setView('workload', this)">◎ Workload</button>
+  </div>
+
+  <!-- ===== CARD VIEW ===== -->
+  <div id="view-card">
+    <div class="section-heading">Team Members</div>
+    <div class="team-grid">
+
+      <!-- 1: Pinpinat -->
+      <div class="member-card" onclick="toggleCard(this)">
+        <div class="card-accent" style="background:var(--c1)"></div>
+        <div class="card-head">
+          <div class="avatar" style="background:var(--c1l);color:var(--c1)">PS</div>
+          <div class="card-name-block">
+            <div class="card-name">Pinpinat Soemseang</div>
+            <div class="card-title">QA Engineer</div>
+          </div>
+          <div class="emp-badge">#2001996</div>
+        </div>
+        <div class="card-body">
+          <div class="job-row">
+            <div class="job-bullet"></div>
+            <div class="job-text">Solve issues in production line</div>
+            <div class="job-pct-wrap">
+              <div class="pct-bar"><div class="pct-fill" style="width:20%;background:var(--c1)"></div></div>
+              <span class="job-pct" style="color:var(--c1)">20%</span>
+            </div>
+          </div>
+          <div class="job-row">
+            <div class="job-bullet"></div>
+            <div class="job-text">Support production line for SFIS (Create W/O, ETC…)</div>
+            <div class="job-pct-wrap">
+              <div class="pct-bar"><div class="pct-fill" style="width:15%;background:var(--c1)"></div></div>
+              <span class="job-pct" style="color:var(--c1)">15%</span>
+            </div>
+          </div>
+          <div class="job-row">
+            <div class="job-bullet"></div>
+            <div class="job-text">Prepare documents for audit ISO9001, 14001, 45001 & Customer</div>
+            <div class="job-pct-wrap">
+              <div class="pct-bar"><div class="pct-fill" style="width:10%;background:var(--c1)"></div></div>
+              <span class="job-pct" style="color:var(--c1)">10%</span>
+            </div>
+          </div>
+          <div class="job-row">
+            <div class="job-bullet"></div>
+            <div class="job-text">Simulation test abnormal situation</div>
+            <div class="job-pct-wrap">
+              <div class="pct-bar"><div class="pct-fill" style="width:10%;background:var(--c1)"></div></div>
+              <span class="job-pct" style="color:var(--c1)">10%</span>
+            </div>
+          </div>
+          <div class="job-row">
+            <div class="job-bullet"></div>
+            <div class="job-text">Received goods including IQC inspection</div>
+            <div class="job-pct-wrap">
+              <div class="pct-bar"><div class="pct-fill" style="width:10%;background:var(--c1)"></div></div>
+              <span class="job-pct" style="color:var(--c1)">10%</span>
+            </div>
+          </div>
+          <div class="job-row">
+            <div class="job-bullet"></div>
+            <div class="job-text">Feedback & complaint to supplier / Create SOP / Q-point</div>
+            <div class="job-pct-wrap">
+              <div class="pct-bar"><div class="pct-fill" style="width:15%;background:var(--c1)"></div></div>
+              <span class="job-pct" style="color:var(--c1)">15%</span>
+            </div>
+          </div>
+          <div class="job-row">
+            <div class="job-bullet"></div>
+            <div class="job-text">Update inspection standard & quality control plan</div>
+            <div class="job-pct-wrap">
+              <div class="pct-bar"><div class="pct-fill" style="width:20%;background:var(--c1)"></div></div>
+              <span class="job-pct" style="color:var(--c1)">20%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2: Thanadol -->
+      <div class="member-card" onclick="toggleCard(this)">
+        <div class="card-accent" style="background:var(--c2)"></div>
+        <div class="card-head">
+          <div class="avatar" style="background:var(--c2l);color:var(--c2)">TL</div>
+          <div class="card-name-block">
+            <div class="card-name">Thanadol Lardsaluk</div>
+            <div class="card-title">QC Engineer</div>
+          </div>
+          <div class="emp-badge">#2002055</div>
+        </div>
+        <div class="card-body">
+          <div class="job-row">
+            <div class="job-bullet"></div>
+            <div class="job-text">Perform incoming inspection of raw materials</div>
+            <div class="job-pct-wrap">
+              <div class="pct-bar"><div class="pct-fill" style="width:20%;background:var(--c2)"></div></div>
+              <span class="job-pct" style="color:var(--c2)">20%</span>
+            </div>
+          </div>
+          <div class="job-row">
+            <div class="job-bullet"></div>
+            <div class="job-text">Feedback issues (Failure case) to supplier</div>
+            <div class="job-pct-wrap">
+              <div class="pct-bar"><div class="pct-fill" style="width:20%;background:var(--c2)"></div></div>
+              <span class="job-pct" style="color:var(--c2)">20%</span>
+            </div>
+          </div>
+          <div class="job-row">
+            <div class="job-bullet"></div>
+            <div class="job-text">Follows up corrective action from supplier</div>
+            <div class="job-pct-wrap">
+              <div class="pct-bar"><div class="pct-fill" style="width:15%;background:var(--c2)"></div></div>
+              <span class="job-pct" style="color:var(--c2)">15%</span>
+            </div>
+          </div>
+          <div class="job-row">
+            <div class="job-bullet"></div>
+            <div class="job-text">Develop & update incoming inspection standards / WI</div>
+            <div class="job-pct-wrap">
+              <div class="pct-bar"><div class="pct-fill" style="width:15%;background:var(--c2)"></div></div>
+              <span class="job-pct" style="color:var(--c2)">15%</span>
+            </div>
+          </div>
+          <div class="job-row">
+            <div class="job-bullet"></div>
+            <div class="job-text">Prepare documents for audit ISO9001, 14001, 45001</div>
+            <div class="job-pct-wrap">
+              <div class="pct-bar"><div class="pct-fill" style="width:10%;background:var(--c2)"></div></div>
+              <span class="job-pct" style="color:var(--c2)">10%</span>
+            </div>
+          </div>
+          <div class="job-row">
+            <div class="job-bullet"></div>
+            <div class="job-text">Ensure measuring equipment is calibrated</div>
+            <div class="job-pct-wrap">
+              <div class="pct-bar"><div class="pct-fill" style="width:10%;background:var(--c2)"></div></div>
+              <span class="job-pct" style="color:var(--c2)">10%</span>
+            </div>
+          </div>
+          <div class="job-row">
+            <div class="job-bullet"></div>
+            <div class="job-text">IQC Daily maintenance checklist</div>
+            <div class="job-pct-wrap">
+              <div class="pct-bar"><div class="pct-fill" style="width:10%;background:var(--c2)"></div></div>
+              <span class="job-pct" style="color:var(--c2)">10%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3: Supattra -->
+      <div class="member-card" onclick="toggleCard(this)">
+        <div class="card-accent" style="background:var(--c3)"></div>
+        <div class="card-head">
+          <div class="avatar" style="background:var(--c3l);color:var(--c3)">SS</div>
+          <div class="card-name-block">
+            <div class="card-name">Supattra Suphasit</div>
+            <div class="card-title">QA Staff</div>
+          </div>
+          <div class="emp-badge">#2002032</div>
+        </div>
+        <div class="card-body">
+          <div class="job-row">
+            <div class="job-bullet"></div>
+            <div class="job-text">Monitoring production line (IPQC)</div>
+            <div class="job-pct-wrap">
+              <div class="pct-bar"><div class="pct-fill" style="width:20%;background:var(--c3)"></div></div>
+              <span class="job-pct" style="color:var(--c3)">20%</span>
+            </div>
+          </div>
+          <div class="job-row">
+            <div class="job-bullet"></div>
+            <div class="job-text">FQC testing (Accuracy, Hi-pot and Power loss)</div>
+            <div class="job-pct-wrap">
+              <div class="pct-bar"><div class="pct-fill" style="width:20%;background:var(--c3)"></div></div>
+              <span class="job-pct" style="color:var(--c3)">20%</span>
+            </div>
+          </div>
+          <div class="job-row">
+            <div class="job-bullet"></div>
+            <div class="job-text">Check and report materials NG (IPQC) to Team leader</div>
+            <div class="job-pct-wrap">
+              <div class="pct-bar"><div class="pct-fill" style="width:15%;background:var(--c3)"></div></div>
+              <span class="job-pct" style="color:var(--c3)">15%</span>
+            </div>
+          </div>
+          <div class="job-row">
+            <div class="job-bullet"></div>
+            <div class="job-text">First piece inspection</div>
+            <div class="job-pct-wrap">
+              <div class="pct-bar"><div class="pct-fill" style="width:10%;background:var(--c3)"></div></div>
+              <span class="job-pct" style="color:var(--c3)">10%</span>
+            </div>
+          </div>
+          <div class="job-row">
+            <div class="job-bullet"></div>
+            <div class="job-text">Made shipment report (OQC & TOJ)</div>
+            <div class="job-pct-wrap">
+              <div class="pct-bar"><div class="pct-fill" style="width:10%;background:var(--c3)"></div></div>
+              <span class="job-pct" style="color:var(--c3)">10%</span>
+            </div>
+          </div>
+          <div class="job-row">
+            <div class="job-bullet"></div>
+            <div class="job-text">Update Limit sample / Issued Q-point for IPQC</div>
+            <div class="job-pct-wrap">
+              <div class="pct-bar"><div class="pct-fill" style="width:10%;background:var(--c3)"></div></div>
+              <span class="job-pct" style="color:var(--c3)">10%</span>
+            </div>
+          </div>
+          <div class="job-row">
+            <div class="job-bullet"></div>
+            <div class="job-text">Daily maintenance checklist / Calibration / Job assign</div>
+            <div class="job-pct-wrap">
+              <div class="pct-bar"><div class="pct-fill" style="width:15%;background:var(--c3)"></div></div>
+              <span class="job-pct" style="color:var(--c3)">15%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4: Thanakorn -->
+      <div class="member-card" onclick="toggleCard(this)">
+        <div class="card-accent" style="background:var(--c4)"></div>
+        <div class="card-head">
+          <div class="avatar" style="background:var(--c4l);color:var(--c4)">TS</div>
+          <div class="card-name-block">
+            <div class="card-name">Thanakorn Suebsorn</div>
+            <div class="card-title">QC Staff (IQC)</div>
+          </div>
+          <div class="emp-badge">#2002082</div>
+        </div>
+        <div class="card-body">
+          <div class="job-row">
+            <div class="job-bullet"></div>
+            <div class="job-text">Inspect incoming materials according to standards & sampling plans</div>
+            <div class="job-pct-wrap">
+              <div class="pct-bar"><div class="pct-fill" style="width:35%;background:var(--c4)"></div></div>
+              <span class="job-pct" style="color:var(--c4)">35%</span>
+            </div>
+          </div>
+          <div class="job-row">
+            <div class="job-bullet"></div>
+            <div class="job-text">Record inspection results in forms or systems</div>
+            <div class="job-pct-wrap">
+              <div class="pct-bar"><div class="pct-fill" style="width:20%;background:var(--c4)"></div></div>
+              <span class="job-pct" style="color:var(--c4)">20%</span>
+            </div>
+          </div>
+          <div class="job-row">
+            <div class="job-bullet"></div>
+            <div class="job-text">Separate OK/NG materials & handle nonconforming items</div>
+            <div class="job-pct-wrap">
+              <div class="pct-bar"><div class="pct-fill" style="width:15%;background:var(--c4)"></div></div>
+              <span class="job-pct" style="color:var(--c4)">15%</span>
+            </div>
+          </div>
+          <div class="job-row">
+            <div class="job-bullet"></div>
+            <div class="job-text">Working base on job assign by Team leader or manager</div>
+            <div class="job-pct-wrap">
+              <div class="pct-bar"><div class="pct-fill" style="width:10%;background:var(--c4)"></div></div>
+              <span class="job-pct" style="color:var(--c4)">10%</span>
+            </div>
+          </div>
+          <div class="job-row">
+            <div class="job-bullet"></div>
+            <div class="job-text">Collaborate with QA/QC team to improve inspection processes</div>
+            <div class="job-pct-wrap">
+              <div class="pct-bar"><div class="pct-fill" style="width:10%;background:var(--c4)"></div></div>
+              <span class="job-pct" style="color:var(--c4)">10%</span>
+            </div>
+          </div>
+          <div class="job-row">
+            <div class="job-bullet"></div>
+            <div class="job-text">Prepare documents for ISO / Customer audit</div>
+            <div class="job-pct-wrap">
+              <div class="pct-bar"><div class="pct-fill" style="width:5%;background:var(--c4)"></div></div>
+              <span class="job-pct" style="color:var(--c4)">5%</span>
+            </div>
+          </div>
+          <div class="job-row">
+            <div class="job-bullet"></div>
+            <div class="job-text">Daily maintenance + Calibration equipment/tools checklist</div>
+            <div class="job-pct-wrap">
+              <div class="pct-bar"><div class="pct-fill" style="width:5%;background:var(--c4)"></div></div>
+              <span class="job-pct" style="color:var(--c4)">5%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /team-grid -->
+  </div><!-- /view-card -->
+
+  <!-- ===== WORKLOAD VIEW ===== -->
+  <div id="view-workload" style="display:none">
+    <div class="section-heading">Task Workload Overview</div>
+    <div class="workload-section">
+      <div class="workload-title">Tasks per member (Number of responsibilities)</div>
+      <div class="workload-grid">
+
+        <div class="workload-item">
+          <div class="workload-name" style="color:var(--c1)">Pinpinat</div>
+          <div class="workload-ring">
+            <svg width="56" height="56" viewBox="0 0 56 56">
+              <circle cx="28" cy="28" r="22" fill="none" stroke="#e8e5e0" stroke-width="5"/>
+              <circle cx="28" cy="28" r="22" fill="none" stroke="var(--c1)" stroke-width="5"
+                stroke-dasharray="138.2" stroke-dashoffset="27.6" stroke-linecap="round"/>
+            </svg>
+            <div class="workload-ring-num" style="color:var(--c1)">10</div>
+          </div>
+          <div class="workload-name">QA Engineer</div>
+          <div style="margin-top:12px">
+            <div style="display:flex;justify-content:space-between;font-size:11px;font-family:var(--mono);color:var(--muted);margin-bottom:4px">
+              <span>Production</span><span style="color:var(--c1)">35%</span>
+            </div>
+            <div class="pct-bar" style="width:100%;margin-bottom:6px"><div class="pct-fill" style="width:35%;background:var(--c1)"></div></div>
+            <div style="display:flex;justify-content:space-between;font-size:11px;font-family:var(--mono);color:var(--muted);margin-bottom:4px">
+              <span>Audit/Doc</span><span style="color:var(--c1)">10%</span>
+            </div>
+            <div class="pct-bar" style="width:100%;margin-bottom:6px"><div class="pct-fill" style="width:10%;background:var(--c1)"></div></div>
+            <div style="display:flex;justify-content:space-between;font-size:11px;font-family:var(--mono);color:var(--muted);margin-bottom:4px">
+              <span>IQC/Update</span><span style="color:var(--c1)">35%</span>
+            </div>
+            <div class="pct-bar" style="width:100%"><div class="pct-fill" style="width:35%;background:var(--c1)"></div></div>
+          </div>
+        </div>
+
+        <div class="workload-item">
+          <div class="workload-name" style="color:var(--c2)">Thanadol</div>
+          <div class="workload-ring">
+            <svg width="56" height="56" viewBox="0 0 56 56">
+              <circle cx="28" cy="28" r="22" fill="none" stroke="#e8e5e0" stroke-width="5"/>
+              <circle cx="28" cy="28" r="22" fill="none" stroke="var(--c2)" stroke-width="5"
+                stroke-dasharray="138.2" stroke-dashoffset="27.6" stroke-linecap="round"/>
+            </svg>
+            <div class="workload-ring-num" style="color:var(--c2)">7</div>
+          </div>
+          <div class="workload-name">QC Engineer</div>
+          <div style="margin-top:12px">
+            <div style="display:flex;justify-content:space-between;font-size:11px;font-family:var(--mono);color:var(--muted);margin-bottom:4px">
+              <span>IQC/Inspect</span><span style="color:var(--c2)">20%</span>
+            </div>
+            <div class="pct-bar" style="width:100%;margin-bottom:6px"><div class="pct-fill" style="width:20%;background:var(--c2)"></div></div>
+            <div style="display:flex;justify-content:space-between;font-size:11px;font-family:var(--mono);color:var(--muted);margin-bottom:4px">
+              <span>Supplier</span><span style="color:var(--c2)">35%</span>
+            </div>
+            <div class="pct-bar" style="width:100%;margin-bottom:6px"><div class="pct-fill" style="width:35%;background:var(--c2)"></div></div>
+            <div style="display:flex;justify-content:space-between;font-size:11px;font-family:var(--mono);color:var(--muted);margin-bottom:4px">
+              <span>Calibration</span><span style="color:var(--c2)">10%</span>
+            </div>
+            <div class="pct-bar" style="width:100%"><div class="pct-fill" style="width:10%;background:var(--c2)"></div></div>
+          </div>
+        </div>
+
+        <div class="workload-item">
+          <div class="workload-name" style="color:var(--c3)">Supattra</div>
+          <div class="workload-ring">
+            <svg width="56" height="56" viewBox="0 0 56 56">
+              <circle cx="28" cy="28" r="22" fill="none" stroke="#e8e5e0" stroke-width="5"/>
+              <circle cx="28" cy="28" r="22" fill="none" stroke="var(--c3)" stroke-width="5"
+                stroke-dasharray="138.2" stroke-dashoffset="20.7" stroke-linecap="round"/>
+            </svg>
+            <div class="workload-ring-num" style="color:var(--c3)">9</div>
+          </div>
+          <div class="workload-name">QA Staff</div>
+          <div style="margin-top:12px">
+            <div style="display:flex;justify-content:space-between;font-size:11px;font-family:var(--mono);color:var(--muted);margin-bottom:4px">
+              <span>IPQC/FQC</span><span style="color:var(--c3)">40%</span>
+            </div>
+            <div class="pct-bar" style="width:100%;margin-bottom:6px"><div class="pct-fill" style="width:40%;background:var(--c3)"></div></div>
+            <div style="display:flex;justify-content:space-between;font-size:11px;font-family:var(--mono);color:var(--muted);margin-bottom:4px">
+              <span>Reporting</span><span style="color:var(--c3)">25%</span>
+            </div>
+            <div class="pct-bar" style="width:100%;margin-bottom:6px"><div class="pct-fill" style="width:25%;background:var(--c3)"></div></div>
+            <div style="display:flex;justify-content:space-between;font-size:11px;font-family:var(--mono);color:var(--muted);margin-bottom:4px">
+              <span>Other</span><span style="color:var(--c3)">35%</span>
+            </div>
+            <div class="pct-bar" style="width:100%"><div class="pct-fill" style="width:35%;background:var(--c3)"></div></div>
+          </div>
+        </div>
+
+        <div class="workload-item">
+          <div class="workload-name" style="color:var(--c4)">Thanakorn</div>
+          <div class="workload-ring">
+            <svg width="56" height="56" viewBox="0 0 56 56">
+              <circle cx="28" cy="28" r="22" fill="none" stroke="#e8e5e0" stroke-width="5"/>
+              <circle cx="28" cy="28" r="22" fill="none" stroke="var(--c4)" stroke-width="5"
+                stroke-dasharray="138.2" stroke-dashoffset="41.5" stroke-linecap="round"/>
+            </svg>
+            <div class="workload-ring-num" style="color:var(--c4)">7</div>
+          </div>
+          <div class="workload-name">QC Staff (IQC)</div>
+          <div style="margin-top:12px">
+            <div style="display:flex;justify-content:space-between;font-size:11px;font-family:var(--mono);color:var(--muted);margin-bottom:4px">
+              <span>Inspection</span><span style="color:var(--c4)">35%</span>
+            </div>
+            <div class="pct-bar" style="width:100%;margin-bottom:6px"><div class="pct-fill" style="width:35%;background:var(--c4)"></div></div>
+            <div style="display:flex;justify-content:space-between;font-size:11px;font-family:var(--mono);color:var(--muted);margin-bottom:4px">
+              <span>Recording</span><span style="color:var(--c4)">20%</span>
+            </div>
+            <div class="pct-bar" style="width:100%;margin-bottom:6px"><div class="pct-fill" style="width:20%;background:var(--c4)"></div></div>
+            <div style="display:flex;justify-content:space-between;font-size:11px;font-family:var(--mono);color:var(--muted);margin-bottom:4px">
+              <span>NG Handling</span><span style="color:var(--c4)">15%</span>
+            </div>
+            <div class="pct-bar" style="width:100%"><div class="pct-fill" style="width:15%;background:var(--c4)"></div></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MATRIX VIEW ===== -->
+  <div id="view-matrix" style="display:none">
+    <div class="section-heading">Responsibility Matrix</div>
+    <div class="matrix-section">
+      <table class="matrix-table">
+        <thead>
+          <tr>
+            <th>Responsibility Area</th>
+            <th style="color:var(--c1)">Pinpinat<br><span style="font-size:9px;text-transform:none;color:var(--muted)">QA Eng.</span></th>
+            <th style="color:var(--c2)">Thanadol<br><span style="font-size:9px;text-transform:none;color:var(--muted)">QC Eng.</span></th>
+            <th style="color:var(--c3)">Supattra<br><span style="font-size:9px;text-transform:none;color:var(--muted)">QA Staff</span></th>
+            <th style="color:var(--c4)">Thanakorn<br><span style="font-size:9px;text-transform:none;color:var(--muted)">QC Staff</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Production Line Monitoring / IPQC</td>
+            <td class="dot-cell"><span class="m-dot m-primary">P</span></td>
+            <td class="dot-cell"><span class="m-none">—</span></td>
+            <td class="dot-cell"><span class="m-dot m-primary">P</span></td>
+            <td class="dot-cell"><span class="m-none">—</span></td>
+          </tr>
+          <tr>
+            <td>Incoming Inspection (IQC)</td>
+            <td class="dot-cell"><span class="m-dot m-support">S</span></td>
+            <td class="dot-cell"><span class="m-dot m-primary">P</span></td>
+            <td class="dot-cell"><span class="m-none">—</span></td>
+            <td class="dot-cell"><span class="m-dot m-primary">P</span></td>
+          </tr>
+          <tr>
+            <td>FQC Testing (Accuracy, Hi-pot, Power)</td>
+            <td class="dot-cell"><span class="m-none">—</span></td>
+            <td class="dot-cell"><span class="m-none">—</span></td>
+            <td class="dot-cell"><span class="m-dot m-primary">P</span></td>
+            <td class="dot-cell"><span class="m-none">—</span></td>
+          </tr>
+          <tr>
+            <td>Supplier Feedback & Corrective Action</td>
+            <td class="dot-cell"><span class="m-dot m-primary">P</span></td>
+            <td class="dot-cell"><span class="m-dot m-primary">P</span></td>
+            <td class="dot-cell"><span class="m-none">—</span></td>
+            <td class="dot-cell"><span class="m-none">—</span></td>
+          </tr>
+          <tr>
+            <td>ISO / Customer Audit Document</td>
+            <td class="dot-cell"><span class="m-dot m-primary">P</span></td>
+            <td class="dot-cell"><span class="m-dot m-support">S</span></td>
+            <td class="dot-cell"><span class="m-none">—</span></td>
+            <td class="dot-cell"><span class="m-dot m-support">S</span></td>
+          </tr>
+          <tr>
+            <td>SFIS / Work Order Management</td>
+            <td class="dot-cell"><span class="m-dot m-primary">P</span></td>
+            <td class="dot-cell"><span class="m-none">—</span></td>
+            <td class="dot-cell"><span class="m-none">—</span></td>
+            <td class="dot-cell"><span class="m-none">—</span></td>
+          </tr>
+          <tr>
+            <td>NG Recording & Reporting</td>
+            <td class="dot-cell"><span class="m-dot m-support">S</span></td>
+            <td class="dot-cell"><span class="m-none">—</span></td>
+            <td class="dot-cell"><span class="m-dot m-primary">P</span></td>
+            <td class="dot-cell"><span class="m-dot m-primary">P</span></td>
+          </tr>
+          <tr>
+            <td>Inspection Standard / SOP Update</td>
+            <td class="dot-cell"><span class="m-dot m-primary">P</span></td>
+            <td class="dot-cell"><span class="m-dot m-primary">P</span></td>
+            <td class="dot-cell"><span class="m-dot m-support">S</span></td>
+            <td class="dot-cell"><span class="m-none">—</span></td>
+          </tr>
+          <tr>
+            <td>Equipment Calibration & Maintenance</td>
+            <td class="dot-cell"><span class="m-none">—</span></td>
+            <td class="dot-cell"><span class="m-dot m-primary">P</span></td>
+            <td class="dot-cell"><span class="m-dot m-support">S</span></td>
+            <td class="dot-cell"><span class="m-dot m-support">S</span></td>
+          </tr>
+          <tr>
+            <td>Shipment Report (OQC / TOJ)</td>
+            <td class="dot-cell"><span class="m-none">—</span></td>
+            <td class="dot-cell"><span class="m-none">—</span></td>
+            <td class="dot-cell"><span class="m-dot m-primary">P</span></td>
+            <td class="dot-cell"><span class="m-none">—</span></td>
+          </tr>
+          <tr>
+            <td>Simulation Test / Abnormal Situation</td>
+            <td class="dot-cell"><span class="m-dot m-primary">P</span></td>
+            <td class="dot-cell"><span class="m-none">—</span></td>
+            <td class="dot-cell"><span class="m-none">—</span></td>
+            <td class="dot-cell"><span class="m-none">—</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="display:flex;gap:16px;margin-top:12px;font-size:12px;font-family:var(--mono);color:var(--muted)">
+      <span><span class="m-dot m-primary" style="display:inline-flex;width:18px;height:18px;font-size:9px;margin-right:4px;vertical-align:middle">P</span> Primary responsibility</span>
+      <span><span class="m-dot m-support" style="display:inline-flex;width:18px;height:18px;font-size:9px;margin-right:4px;vertical-align:middle">S</span> Support / Secondary</span>
+      <span style="margin-left:4px">— Not assigned</span>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="page-footer">
+    <span>Smart Meter BU · Quality Assurance Section</span>
+    <span>Manager: Mr.Wittawat Klinsukon · 4 Members</span>
+  </div>
+
+</div><!-- /notion-page -->
+</div><!-- /page wrapper -->
+
+<script>
+function setView(id, btn) {
+  ['card','workload','matrix'].forEach(v => {
+    document.getElementById('view-'+v).style.display = v === id ? 'block' : 'none';
+  });
+  document.querySelectorAll('.vt-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function toggleCard(card) {
+  // Visual feedback on click
+  card.style.transform = 'scale(0.99)';
+  setTimeout(() => card.style.transform = '', 100);
+}
+</script>
+</body>
+</html>
